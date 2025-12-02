@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface NavItem {
   label: string;
@@ -41,7 +42,9 @@ const secondaryNav: NavItem[] = [
 
 export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
-  const [activeItem, setActiveItem] = useState("/");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const activeItem = location.pathname;
 
   return (
     <aside
@@ -58,8 +61,12 @@ export function Sidebar() {
               <span className="text-lg font-bold text-treasury-navy">₱</span>
             </div>
             <div>
-              <h1 className="text-sm font-bold text-sidebar-foreground">RCTS</h1>
-              <p className="text-xs text-sidebar-foreground/60">Treasury Services</p>
+              <h1 className="text-sm font-bold text-sidebar-foreground">
+                RCTS
+              </h1>
+              <p className="text-xs text-sidebar-foreground/60">
+                Treasury Services
+              </p>
             </div>
           </div>
         )}
@@ -74,11 +81,15 @@ export function Sidebar() {
           onClick={() => setCollapsed(!collapsed)}
           className={cn(
             "h-8 w-8 text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground",
-            collapsed && "absolute -right-3 top-6 rounded-full border bg-sidebar shadow-md"
+            collapsed &&
+              "absolute -right-3 top-6 rounded-full border bg-sidebar shadow-md"
           )}
         >
           <ChevronLeft
-            className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")}
+            className={cn(
+              "h-4 w-4 transition-transform",
+              collapsed && "rotate-180"
+            )}
           />
         </Button>
       </div>
@@ -96,7 +107,7 @@ export function Sidebar() {
         {mainNav.map((item) => (
           <button
             key={item.href}
-            onClick={() => setActiveItem(item.href)}
+            onClick={() => navigate(item.href)}
             className={cn(
               "group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
               activeItem === item.href
@@ -131,7 +142,7 @@ export function Sidebar() {
         {secondaryNav.map((item) => (
           <button
             key={item.href}
-            onClick={() => setActiveItem(item.href)}
+            onClick={() => navigate(item.href)}
             className={cn(
               "group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all",
               activeItem === item.href
@@ -154,12 +165,18 @@ export function Sidebar() {
           )}
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-sidebar-accent">
-            <span className="text-sm font-semibold text-sidebar-foreground">BT</span>
+            <span className="text-sm font-semibold text-sidebar-foreground">
+              BT
+            </span>
           </div>
           {!collapsed && (
             <div className="flex-1">
-              <p className="text-sm font-medium text-sidebar-foreground">Brgy. Treasurer</p>
-              <p className="text-xs text-sidebar-foreground/60">treasurer@brgy.gov.ph</p>
+              <p className="text-sm font-medium text-sidebar-foreground">
+                Brgy. Treasurer
+              </p>
+              <p className="text-xs text-sidebar-foreground/60">
+                treasurer@brgy.gov.ph
+              </p>
             </div>
           )}
           {!collapsed && (
